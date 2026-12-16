@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ideas de regalo · Navidad</title>
+<meta name="claude:search" content="Lista de ideas de regalo de Navidad con tarjetas interactivas: perfume, zapatillas, ropa, cartera, complementos y una comida en un asador. Se puede filtrar por categoría, marcar favoritos y abrir cada enlace de tienda. Parecido a una lista de deseos navideña.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#faf6f0;--card:#fff;--ink:#2a2420;--muted:#7a6e64;--accent:#b3261e;--green:#1f5b3f;--line:#e8dfd3;--chip:#f3ebe0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130f;--card:#221c17;--ink:#f3ebe0;--muted:#a89c90;--accent:#ff6b5e;--green:#3f9a6c;--line:#3a3128;--chip:#2e261f}}
+:root[data-theme="dark"]{--bg:#17130f;--card:#221c17;--ink:#f3ebe0;--muted:#a89c90;--accent:#ff6b5e;--green:#3f9a6c;--line:#3a3128;--chip:#2e261f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:28px 18px 48px}
+header{text-align:center;margin-bottom:20px}
+header h1{font-size:2rem;margin:.2em 0}
+header p{color:var(--muted);margin:0;font-family:system-ui,sans-serif}
+.bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 22px;font-family:system-ui,sans-serif}
+.bar button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:.88rem}
+.bar button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card.last{opacity:.8}
+.art{height:120px;display:flex;align-items:center;justify-content:center;font-size:3.4rem;position:relative}
+.fav{position:absolute;top:10px;right:10px;border:0;background:rgba(255,255,255,.92);width:40px;height:40px;border-radius:50%;font-size:1.3rem;cursor:pointer;line-height:1}
+.flag{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;font:600 .72rem system-ui,sans-serif;padding:3px 9px;border-radius:999px}
+.body{padding:16px 18px 18px;font-family:system-ui,sans-serif;display:flex;flex-direction:column;gap:10px;flex:1}
+.brand{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card h2{font-family:Georgia,serif;font-size:1.2rem;margin:0}
+.price{font-size:1.35rem;font-weight:700;color:var(--accent)}
+.price s{font-size:.9rem;color:var(--muted);font-weight:400;margin-left:6px}
+.price small{font-size:.88rem;color:var(--muted);font-weight:400}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{background:var(--chip);padding:3px 10px;border-radius:999px;font-size:.78rem}
+.tags span.size{background:var(--green);color:#fff}
+.desc{margin:0;font-size:.93rem}
+.note{margin:0;font-size:.85rem;background:var(--chip);border-left:3px solid var(--accent);padding:8px 10px;border-radius:6px}
+details{border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:.9rem}
+details ul{margin:8px 0 0;padding-left:18px;font-size:.88rem;color:var(--muted)}
+.go{margin-top:auto;display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;padding:11px;border-radius:10px;font-weight:600}
+.go.none{background:var(--chip);color:var(--muted)}
+.count{text-align:center;color:var(--muted);font-family:system-ui,sans-serif;font-size:.9rem;margin-top:22px}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:26px;font-family:system-ui,sans-serif}
+.stage{max-width:560px;margin:0 auto;padding:40px 18px 56px;text-align:center;font-family:system-ui,sans-serif;min-height:80vh;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.stage[hidden],.wrap[hidden]{display:none}
+.hero-e{font-size:4.2rem}
+.stage h1{font-family:Georgia,serif;font-size:2.1rem;margin:.1em 0;line-height:1.2}
+.stage h1 em{color:var(--accent);font-style:normal}
+.stage p{color:var(--muted);margin:0}
+.btn{border:0;background:var(--accent);color:#fff;padding:14px 20px;border-radius:12px;font-size:1rem;font-weight:600;cursor:pointer;font-family:system-ui,sans-serif}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);padding:9px 14px;font-size:.85rem;font-weight:500}
+.btn.green{background:var(--green)}
+.prog{height:6px;background:var(--chip);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.q{font-family:Georgia,serif;font-size:1.4rem;margin:6px 0 2px}
+.opts{display:grid;gap:10px;text-align:left}
+.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);padding:14px 16px;border-radius:12px;font-size:1rem;cursor:pointer;text-align:left;font-family:system-ui,sans-serif}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--green);background:rgba(63,154,108,.18)}
+.opt.ko{border-color:var(--accent);background:rgba(179,38,30,.12)}
+.fb{min-height:1.5em;font-weight:600}
+.score{font-size:3rem;font-family:Georgia,serif;color:var(--accent)}
+.wrap>.btn.ghost{margin-bottom:12px}
+</style>
+</head>
+<body>
+<section class="stage" id="landing">
+<div class="hero-e">🎁</div>
+<h1>¡Bienvenido a la lista de deseos de <em>Miki</em>!</h1>
+<p>Antes de ver qué le haría ilusión esta Navidad, ponte a prueba: ¿cuánto conoces sus gustos?</p>
+<button class="btn" id="start">Empezar el reto 🎄</button>
+<button class="btn ghost" id="skip">Ir directo a la lista</button>
+</section>
+<section class="stage" id="quiz" hidden>
+<div class="prog"><i id="bar2"></i></div>
+<p id="qn"></p>
+<h2 class="q" id="qt"></h2>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<button class="btn" id="next" hidden>Siguiente →</button>
+</section>
+<section class="stage" id="end" hidden>
+<div class="hero-e">🏆</div>
+<div class="score" id="sc"></div>
+<h2 class="q" id="em"></h2>
+<button class="btn green" id="seelist">Ver la lista de Miki 🎁</button>
+<button class="btn ghost" id="again">Repetir el reto</button>
+</section>
+<div class="wrap" id="list" hidden>
+<button class="btn ghost" id="back">← Volver al inicio</button>
+<header>
+<div style="font-size:2.4rem">🎄</div>
+<h1>Ideas de regalo para Navidad</h1>
+<p>Toca el corazón de lo que más ilusión te haga y abre cada tarjeta para ver los detalles.</p>
+</header>
+<div class="bar" id="bar"></div>
+<div class="grid" id="grid"></div>
+<p class="count" id="count"></p>
+<footer>Los precios son los de cada tienda a 16 de diciembre y pueden cambiar. ✨</footer>
+</div>
+<script>
+(function(){
+var CATS=[["all","Todos"],["Calzado","Calzado"],["Ropa","Ropa"],["Complementos","Complementos"],["Perfume","Perfume"],["Experiencia","Experiencias"],["fav","♥ Favoritos"]];
+var G={Calzado:"linear-gradient(135deg,#3d4045,#8d9299)",Ropa:"linear-gradient(135deg,#5a3a24,#b07a4f)",Complementos:"linear-gradient(135deg,#1f5b3f,#5fa882)",Perfume:"linear-gradient(135deg,#7a3b12,#d9a05b)",Experiencia:"linear-gradient(135deg,#8c2a22,#e0715f)"};
+var P=[
+{id:"perfume",cat:"Perfume",e:"🧴",brand:"Montale",name:"Arabians Tonka · Eau de Parfum 100 ml",p:119,price:"119 €",old:"145 €",tags:["Unisex","Oriental · gourmand"],desc:"Fragancia intensa y cálida de nicho: haba tonka, oud, ámbar y azafrán, con rosa búlgara en el corazón. Pensada para otoño e invierno y para la noche.",det:["Salida: bergamota y azafrán","Corazón: rosa búlgara y oud","Fondo: ámbar, musgo de roble, haba tonka, azúcar de caña y almizcle blanco"],href:"https://celebrestore.com/es/products/montale-arabians-tonka-profumo",go:"Ver en Celebre Store"},
+{id:"spezial",cat:"Calzado",e:"👟",brand:"adidas Originals",name:"Handball Spezial · Grafito",price:"Consulta el precio en la tienda",tags:["Hombre","Casual · sneakers"],desc:"Las clásicas Handball Spezial en color grafito, con exterior textil y suela de goma. Un básico para el día a día.",det:["Modelo: IF6490","Material exterior: textil","Suela: goma"],href:"https://www.elcorteingles.es/deportes/A58356567-grafito-pr-zapatillas-de-hombre-handball-spezial-adidas-originals/",go:"Ver en El Corte Inglés"},
+{id:"bont",cat:"Calzado",e:"🚴",brand:"Bont",name:"Riot BOA Wide · zapatillas de ciclismo",p:183.95,price:"183,95 €",old:"229,95 €",tags:["Ciclismo de carretera","Horma ancha","Blanco"],desc:"Zapatillas de carretera con suela de carbono, cierre BOA L6 de doble dial y horma ancha. Muy ligeras.",note:"Ojo con la talla: varias opiniones dicen que calzan pequeño respecto a su guía. Conviene confirmar la talla antes de comprar.",det:["Microfibra ultraligera y compuesto de carbono","Suela de perfil bajo de 4,6 mm","Forro acolchado transpirable","Referencia: BON-RIOT24W-WHT-U"],href:"https://www.deporvillage.com/zapatillas-bont-riot-boa-wide",go:"Ver en Deporvillage"},
+{id:"mocasines",cat:"Calzado",e:"👞",brand:"A elegir por quien regale",name:"Zapatos chulos · tipo mocasines",price:"",tags:["Tú eliges","Mocasines u otro zapato bonito"],desc:"Aquí no hay un modelo fijo: quien lo regale puede elegir unos zapatos con estilo, por ejemplo unos mocasines, que le gusten y le favorezcan.",det:["Ideal: piel, suela cómoda y un estilo que se pueda llevar tanto con vaqueros como con algo más arreglado","Pregunta la talla antes de comprar"],none:"Sorpresa a tu gusto"},
+{id:"cartera",cat:"Complementos",e:"👛",brand:"Massimo Dutti (de referencia)",name:"Cartera apaisada de piel",p:39.95,price:"39,95 €",tags:["Piel napa","Marrón o negro"],desc:"No hace falta que sea esta exacta. Lo importante es el diseño interior: una cartera apaisada con huecos para tarjetas y sitio para los billetes sin doblar.",note:"La ficha de Massimo Dutti solo habla de «organizar tarjetas», así que conviene comprobar en tienda que los billetes caben estirados.",det:["100 % piel bovina con acabado napa","Referencia 2381/320","Envío gratuito a tiendas"],href:"https://www.massimodutti.com/es/cartera-apaisada-piel-napa-l02381320",go:"Ver modelo de referencia"},
+{id:"sobre-piel",cat:"Ropa",e:"🧥",brand:"Zara",name:"Sobrecamisa regular fit efecto piel",p:59.95,price:"59,95 €",size:"Talla L",tags:["Chocolate o negro"],desc:"Sobrecamisa de tejido efecto piel con cuello solapa, bolsillos de vivo en la cadera y cierre frontal con cremallera.",det:["Exterior: 100 % poliéster con recubrimiento de poliuretano","Forro: 100 % poliéster","Referencia: 0155/751/717 (chocolate)"],href:"https://www.zara.com/es/es/sobrecamisa-regular-fit-efecto-piel-p00155751.html",go:"Ver en Zara"},
+{id:"sobre-ante",cat:"Ropa",e:"🧥",brand:"Zara",name:"Sobrecamisa regular fit efecto ante",p:49.95,price:"49,95 €",size:"Talla L",tags:["Chocolate"],desc:"Sobrecamisa efecto ante con bolsillos con solapa en el pecho, bolsillos de vivo en la cadera y cierre de botones.",det:["Exterior y forro: 100 % poliéster","Referencia: 3046/450/717"],href:"https://www.zara.com/es/es/sobrecamisa-regular-fit-efecto-ante-p03046450.html",go:"Ver en Zara"},
+{id:"polo",cat:"Ropa",e:"👕",brand:"Zara",name:"Polo de punto regular fit, mezcla de lana",p:39.95,price:"39,95 €",size:"Talla M",tags:["Manga larga","Chocolate, crudo, tostado o negro"],desc:"Polo de punto con cuello solapa, botones y acabados en rib. Abriga y queda elegante.",det:["Composición: 95 % lana, 5 % cachemira","Referencia: 2893/371/717 (chocolate)","Devolución de compras navideñas hasta el 10 de enero"],href:"https://www.zara.com/es/es/polo-punto-regular-fit-mezcla-lana-p02893371.html",go:"Ver en Zara"},
+{id:"sombrero",cat:"Complementos",e:"👒",brand:"Salomon",name:"Sombrero de senderismo y running",price:"Consulta el precio en Amazon",tags:["Unisex","Outdoor"],desc:"Sombrero deportivo de Salomon para senderismo y running, con protección para el sol.",det:["Se compra en Amazon; el color y la variante se eligen en la propia página"],href:"https://www.amazon.es/dp/B0F6TRSJL8?th=1&psc=1",go:"Ver en Amazon"},
+{id:"otola",cat:"Experiencia",e:"🥩",brand:"Asador Otola · Mijas",name:"Almuerzo o cena en el asador",price:"Según lo que se pida",tags:["Carne a la brasa","Las Lagunas de Mijas"],desc:"Una comida o cena de carne a la brasa en Mijas. Una opinión de reseñas destaca la calidad de los cortes, como el chuletón.",note:"Se puede regalar la reserva o un vale para ir juntos. Mejor reservar con antelación.",det:["Camino Viejo de Coín, 4, Las Lagunas de Mijas (Málaga)"],href:"https://www.asadorotola.com",go:"Ver web del asador"},
+{id:"jeans",cat:"Ropa",e:"👖",brand:"Zara",name:"Jeans straight fit",p:29.95,price:"29,95 €",size:"Talla 42",tags:["Algodón 100 %","Varios colores"],desc:"Jeans de pierna recta, tiro medio y tejido rígido, con cinco bolsillos y efecto lavado.",det:["Referencia: 0774/360/800 (negro)","Devolución de compras navideñas hasta el 10 de enero"],href:"https://www.zara.com/es/es/jeans-straight-fit-p00774360.html",go:"Ver en Zara",last:true}
+];
+var favs={};try{favs=JSON.parse(localStorage.getItem("regalos-favs")||"{}")}catch(e){favs={}}
+var filter="all",grid=document.getElementById("grid"),bar=document.getElementById("bar");
+function save(){try{localStorage.setItem("regalos-favs",JSON.stringify(favs))}catch(e){}}
+CATS.forEach(function(c){var b=document.createElement("button");b.textContent=c[1];b.dataset.f=c[0];if(c[0]==="all")b.className="on";
+b.onclick=function(){filter=c[0];[].forEach.call(bar.children,function(x){x.classList.toggle("on",x===b)});render()};bar.appendChild(b)});
+function el(t,c,h){var n=document.createElement(t);if(c)n.className=c;if(h!=null)n.innerHTML=h;return n}
+function render(){
+grid.innerHTML="";var n=0,sum=0;
+P.forEach(function(p){var on=!!favs[p.id];if(on){n++;if(p.p)sum+=p.p}
+if(filter==="fav"?!on:(filter!=="all"&&p.cat!==filter))return;
+var c=el("article","card"+(p.last?" last":""));
+var art=el("div","art",p.e);art.style.background=G[p.cat];
+if(p.last)art.appendChild(el("span","flag","Última opción"));
+var f=el("button","fav",on?"♥":"♡");f.style.color=on?"#b3261e":"#555";f.setAttribute("aria-label","Marcar como favorito");
+f.onclick=function(){if(favs[p.id])delete favs[p.id];else favs[p.id]=1;save();render()};art.appendChild(f);c.appendChild(art);
+var b=el("div","body");b.appendChild(el("div","brand",p.brand));b.appendChild(el("h2","",p.name));
+if(p.price){var pr=el("div","price");if(p.p&&p.price.indexOf("€")>-1){pr.textContent=p.price;if(p.old)pr.appendChild(el("s","",p.old))}else pr.appendChild(el("small","",p.price));b.appendChild(pr)}
+var tg=el("div","tags");if(p.size)tg.appendChild(el("span","size",p.size));p.tags.forEach(function(t){tg.appendChild(el("span","",t))});b.appendChild(tg);
+b.appendChild(el("p","desc",p.desc));if(p.note)b.appendChild(el("p","note",p.note));
+var d=el("details","","<summary>Ver detalles</summary><ul>"+p.det.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul>");b.appendChild(d);
+if(p.href){var a=el("a","go",p.go+" →");a.href=p.href;a.target="_blank";a.rel="noopener";b.appendChild(a)}else b.appendChild(el("div","go none",p.none));
+c.appendChild(b);grid.appendChild(c)});
+var t=document.getElementById("count");
+t.textContent=n?("Tienes "+n+(n===1?" favorito":" favoritos")+(sum?" · suma de los precios conocidos: "+sum.toFixed(2).replace(".",",")+" €":"")):"Aún no has marcado ningún favorito."}
+render();
+/* Reto */
+var Q=[
+["¿Qué perfume ha añadido Miki a su lista?",["Un perfume de nicho con haba tonka, oud y ámbar","Una colonia cítrica fresca","Un perfume floral ligero","Un after shave clásico"],0],
+["¿Qué zapatillas casual quiere Miki?",["Nike Air Force 1","Converse Chuck Taylor All Star","adidas Handball Spezial","Vans Old Skool"],2],
+["¿Qué cartera tiene en mente?",["Un tarjetero minimalista","Una apaisada para tarjetas y billetes sin doblar","Una vertical de bolsillo","Una con monedero"],1],
+["¿Qué prenda de Zara está en su lista?",["Un abrigo de paño","Un chaleco acolchado","Una camisa de lino","Un polo de punto con lana"],3],
+["¿Qué plan le haría ilusión?",["Una escapada de esquí","Una cata de vinos","Comer o cenar en un asador de Mijas","Un curso de cocina"],2],
+["¿Qué complemento outdoor ha apuntado?",["Una gorra de béisbol","Un sombrero de senderismo de Salomon","Un buff de cuello","Una visera"],1]
+];
+var MSG=["Hoy toca ir a preguntarle directamente 😅","Hay margen de mejora, ¡pero vas bien!","Lo conoces bastante bien 👍","¡Casi un experto en Miki!","¡Eres el rey o la reina de los regalos! 👑"];
+var qi=0,pts=0;
+function $(i){return document.getElementById(i)}
+function show(id){["landing","quiz","end","list"].forEach(function(s){$(s).hidden=(s!==id)});window.scrollTo(0,0)}
+function ask(){
+var q=Q[qi];$("qn").textContent="Pregunta "+(qi+1)+" de "+Q.length;$("bar2").style.width=(qi/Q.length*100)+"%";
+$("qt").textContent=q[0];$("fb").textContent="";$("next").hidden=true;$("opts").innerHTML="";
+q[1].forEach(function(t,i){var b=document.createElement("button");b.className="opt";b.textContent=t;
+b.onclick=function(){var all=$("opts").children;[].forEach.call(all,function(x,j){x.disabled=true;if(j===q[2])x.classList.add("ok")});
+if(i===q[2]){pts++;$("fb").textContent="¡Correcto! ✅"}else{b.classList.add("ko");$("fb").textContent="¡Casi! Esta no la ha añadido. ❌"}
+$("next").textContent=(qi===Q.length-1)?"Ver resultado →":"Siguiente →";$("next").hidden=false};
+$("opts").appendChild(b)})}
+function startQuiz(){qi=0;pts=0;show("quiz");ask()}
+$("start").onclick=startQuiz;$("again").onclick=startQuiz;
+$("skip").onclick=function(){show("list")};
+$("seelist").onclick=function(){show("list")};
+$("back").onclick=function(){show("landing")};
+$("next").onclick=function(){qi++;if(qi<Q.length){ask()}else{$("sc").textContent=pts+" / "+Q.length;$("em").textContent=MSG[Math.min(4,Math.floor(pts/Q.length*4.99))];show("end")}};
+})();
+</script>
+</body>
+</html>
